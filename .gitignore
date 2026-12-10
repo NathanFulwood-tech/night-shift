@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+work/local-references/
+work/test-build*.html
+work/Night Shift*.html
+work/xmas-*.png
+work/v2-*.png
+work/portraits-*.png
+__pycache__/

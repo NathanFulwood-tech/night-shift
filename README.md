@@ -1,21 +1,17 @@
 # Night Shift
 
-An offline third-person Christmas caper. The latest verified playable build is [Night Shift.html](outputs/Night%20Shift.html). Download the file, open it in Chrome, and choose **Start game** or **Explore house**.
-
-Read the [game guide](outputs/Night%20Shift%20-%20Guide.md) for controls, combat, and the house layout.
+An offline third-person Christmas heist. Download [Night Shift.html](outputs/Night%20Shift.html) and open it in Chrome. See the [game guide](outputs/Night%20Shift%20-%20Guide.md) for controls and objectives.
 
 ## Build and test
 
-Run these from the repository root with Node.js 18 or later.
+From the repository root, use Node.js 18 or later.
 
 ```sh
-node work/build-xmas.mjs --release
-node work/test-gameplay-xmas.cjs
+node work/build-heist.mjs --release
+node work/test-heist-mode.cjs
 node work/test-audio-xmas.cjs
 ```
 
-The build writes the standalone HTML to `outputs/Night Shift.html`. Gameplay is in `work/gameplay-xmas.js`, rendering is in `work/scene-xmas.js`, and the UI and controls are in `work/main-xmas.js` and `work/index-xmas.html`.
+Mission rules are in `work/heist-mode.js`, rendering in `work/scene-heist.js`, and controls in `work/main-heist.js`. Work on a branch and open a pull request for review. Rebuild the playable HTML for game changes.
 
-Keep contributor changes on separate branches until they pass the gameplay and audio checks. Rebuild the playable HTML before merging a game change.
-
-The baked character models ship with the game. Original portrait photographs stay local. To regenerate the portrait-based Blender models, set `NIGHT_SHIFT_BLONDE_PORTRAIT` and `NIGHT_SHIFT_BEARD_PORTRAIT` to the paths to the approved local references before running the Blender exporter.
+Baked character meshes ship with the game. Original reference photos stay local.

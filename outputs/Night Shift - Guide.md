@@ -2,32 +2,46 @@
 
 Open **Night Shift.html** in Chrome and choose **Start game**. The game runs offline. **Explore house** lets you learn the layout and arm gadgets before the timer starts.
 
+The UK’s baddest robbers, the notorious Stratentran Gang, have come to suburban Chicago to wreak havoc on Christmas Eve. They spot presents through the window on Blackthorn Lane. Mum’s train is late, and you’re the only one home when they go after Gran’s keepsakes. Gran’s silver star belongs on top of the living room tree. The family album is already under it. The brass mantel clock, box of letters and music box are gifts hidden around the house until Christmas morning.
+
 ## The three missions
 
-1. **Special delivery.** Collect the kitchen and living room gifts, then bank them at the kitchen safe one at a time.
-2. **Cut them off.** Two thieves already have the gifts. Stop each carrier, grab the dropped gift, and take it to the safe. A gadget can make a carrier vulnerable to a quick snatch.
-3. **Lights out.** Flip the backup switch in the basement to power the safe. Recover the bedroom gift upstairs, then find your way back under flashlight and Christmas lights.
+1. **Special delivery.** Someone has broken into the kitchen. Bank the silver star from the kitchen and the family album from under the living room tree, one at a time.
+2. **Cut them off.** The thieves have the mantel clock and the box of letters. Intercept the hall carrier first. A heavy hit makes a carrier drop a parcel. A stun gives you a chance to snatch it. Bank both.
+3. **Lights out.** The thieves cut the power and find Gran’s music box upstairs. Restore the kitchen safe at the basement switch, recover the music box, and bank it.
 
-**V** grabs, snatches, sets down, or banks a gift. Follow the prompt. **V** also operates the backup switch. A hit can knock a gift out of your hands. Keeping the gift in hand slows you and limits combat, but you can still dodge or trigger a gadget. Robbers get back up after a knockout. Only banking the mission gifts clears the wave. The mission fails if a thief escapes with a gift or your health reaches zero.
+The mission card names your next target and updates when a parcel changes hands. During the blackout, the card shows whether the kitchen safe has backup power.
+
+**C** picks up and drops gifts or objects. It also snatches a gift from a stunned carrier, banks a gift at the safe and operates the backup switch. A hit can knock a gift out of your hands. Carrying a gift slows you and limits combat, but you can still dodge or trigger a gadget. Robbers get back up after a knockout. Only banking the mission gifts clears the wave. The mission fails if a thief escapes with a gift or your health reaches zero.
 
 ## Controls
 
 | Key | Action |
 | --- | --- |
-| WASD or arrows | Move |
+| Arrow keys | Move |
+| C | Carry / drop, bank gifts, or operate the backup switch |
+| V | Set / disarm a nearby trap |
+| A / S | Punch / kick |
 | Q / R | Turn camera |
 | L or eye button | Mouse look |
-| V | Interact with a gift, safe, or power switch |
-| J / K | Punch / kick |
-| C | Timed counter |
-| Space, then J | Punch during a dodge |
-| E | Pick up / throw object |
-| G | Arm / disarm a gadget |
+| X | Timed counter |
+| Space, then A | Punch during a dodge |
+| E | Throw a carried object |
 | H | Trigger a nearby gadget |
 | Map button | Toggle tactical map |
 | Esc / F | Pause / fullscreen |
 
 If you hear a handoff bell, follow the new **LOOT** marker. Use confetti, magic snow, or a wind-up reindeer to buy time while carrying a gift.
+
+## The Stratentran Gang
+
+Choose **Meet Stratentran** on the title screen for portraits and profiles. Each wave has six gang members. All eight appear during a full run.
+
+| Wave | Cast |
+| --- | --- |
+| Special delivery | Lethal Laura, Jailbreak Jodie, Getaway Gareth, Knuckleduster Nathan, Safecracker Sarah, Jackknife Jesse |
+| Cut them off | Hotwire Harriet, Lethal Laura, Plunderin’ POB, Getaway Gareth, Jackknife Jesse, Safecracker Sarah |
+| Lights out | Jailbreak Jodie, Hotwire Harriet, Knuckleduster Nathan, Plunderin’ POB, Safecracker Sarah, Jackknife Jesse |
 
 ## Build and test
 
@@ -39,4 +53,6 @@ node work/test-heist-mode.cjs
 node work/test-audio-xmas.cjs
 ```
 
-The first command writes `outputs/Night Shift.html`. Mission rules live in `work/heist-mode.js`, controls in `work/main-heist.js`, and the 3D view in `work/scene-heist.js`. The earlier combat-only build can be generated with `node work/build-xmas.mjs`.
+The first command writes `outputs/Night Shift.html`. Mission rules and cast assignments live in `work/heist-mode.js`, controls in `work/main-heist.js`, and the 3D view in `work/scene-heist.js`. The playable build uses the baked Blender export in `work/characters-cast.js`.
+
+To regenerate the cast, set `NIGHT_SHIFT_CAST_REFERENCES` to the folder with the supplied JPEG turnaround sheets, then run Blender in background mode with `-P work/characters-cast.py`. Blender fits the front and profile measurements in `work/characters_turnarounds.py` and bakes the head textures for the game. The original sheets stay separate from the build.

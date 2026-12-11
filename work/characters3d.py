@@ -145,10 +145,10 @@ def panel(joint,name,center,w,h,depth,color):
 
 
 PROFILES = {
-    'child': dict(height=1.29, shoulder=.163, pelvis=.645, z=.103, chest=.18, head=.081,
-                  arm=.213, fore=.192, thigh=.28, shin=.265, foot=.157, skin='#ad7759',
-                  shade='#81513b', hair='#291f19', cloth='#bc873c', dark='#81532a',
-                  detail='#e3b968', pants='#414e59', pant_dark='#313b45', sole='#9f9a8c', shoes='#46413d'),
+    'child': dict(height=1.29, shoulder=.163, pelvis=.645, z=.103, chest=.18, head=.105,
+                  arm=.213, fore=.192, thigh=.28, shin=.265, foot=.157, skin='#f0c29e',
+                  shade='#d2997c', hair='#dfb760', cloth='#c72e3a', dark='#8f202e',
+                  detail='#dc4950', pants='#88b6d7', pant_dark='#5c87a7', sole='#d1c7b8', shoes='#46413d'),
     'runner': dict(height=1.755, shoulder=.196, pelvis=.914, z=.122, chest=.23, head=.087,
                    arm=.30, fore=.267, thigh=.407, shin=.383, foot=.224, skin='#89573a',
                    shade='#653c2a', hair='#241f21', cloth='#33535b', dark='#263e46',
@@ -176,14 +176,14 @@ def torso(p):
     width, depth = p['shoulder'], p['z']
     base_color, shadow, detail = p['cloth'], p['dark'], p['detail']
     child = MODEL['key'] == 'child'
-    hood = MODEL['key'] in ('child','prowler')
+    hood = MODEL['key'] == 'prowler'
     loft('pelvis','Trouser waist and seat',
          [(-.091,width*.62,depth*.77,0,-.002),(-.068,width*.73,depth*.92,0,-.019),
           (-.018,width*.75,depth*.97,0,-.012),(.069,width*.62,depth*.83,0,.006)],
          p['pants'],18,.82,.012)
-    loft('torso','Layered jacket',
+    loft('torso','Jumper' if child else 'Layered jacket',
          [(-.101,width*.82,depth*1.064,0,-.015),(-.081,width*.85,depth*1.085,0,-.017),
-          (-.026,width*.77,depth*.975,0,-.008),(.067,width*.69,depth*.88,0,.002),
+          (-.026,width*.77,depth*.975,0,-.008),(.067,width*.69,depth*(.96 if child else .88),0,.002),
           (shoulder_height*.42,width*.77,depth,0,.004),
           (shoulder_height*.69,width*.88,depth*1.13,0,.005),
           (shoulder_height*.88,width*.98,depth*1.07,0,-.002),
@@ -194,6 +194,13 @@ def torso(p):
     loft('torso','Woven hem seam',
          [(-.099,width*.828,depth*1.078,0,-.015),(-.080,width*.858,depth*1.103,0,-.017),
           (-.066,width*.839,depth*1.087,0,-.014)],shadow,24,.83,.009)
+    if child:
+        loft('torso','Ribbed crew neck',
+             [(shoulder_height+.034,width*.41,depth*.61,0,-.005),
+              (shoulder_height+.049,width*.37,depth*.57,0,-.005),
+              (shoulder_height+.057,width*.34,depth*.54,0,-.006)],
+             shadow,20,.84)
+        return
     loft('torso','Raised jacket collar',
          [(shoulder_height+.034,width*.35,depth*.62,0,-.003),
           (shoulder_height+.06,width*.35,depth*.55,0,.005),
@@ -221,17 +228,6 @@ def torso(p):
             seam('torso','Backside flannel seam',
                  [(side*width*.36,shoulder_height*.73,-depth*.96),(side*width*.59,shoulder_height*.45,-depth*.82),
                   (side*width*.52,-.03,-depth*.83)], .0028, shadow)
-    if child:
-        oval('torso','Folded rain hood',(0,shoulder_height*.88,-depth*.82),
-             (width*.69,shoulder_height*.23,depth*.48),base_color,20,10,.8)
-        seam('torso','Back hood binding',
-             [(-width*.53,shoulder_height*1.005,-depth*.96),
-              (-width*.4,shoulder_height*.865,-depth*1.23),
-              (0,shoulder_height*.815,-depth*1.325),
-              (width*.4,shoulder_height*.865,-depth*1.23),
-              (width*.53,shoulder_height*1.005,-depth*.96)], .0041,detail)
-        seam('torso','Raincoat rear vent',
-             [(0,.005,-depth), (0,-.057,-depth*1.02),(0,-.087,-depth*1.05)], .0036,shadow)
     if MODEL['key']=='runner':
         loft('torso','Webbing daypack',
              [(shoulder_height*.29,width*.49,depth*.46,0,-depth*.97),
@@ -283,7 +279,7 @@ def face(p):
     for side in (-1,1):
         oval('head','Ear',(side*h*.94,y_offset+h*.77,-.008),(h*.184,h*.269,h*.153),skin,12,8)
         oval('head','Ear fold',(side*h*1.008,y_offset+h*.77,.0004),(h*.093,h*.161,h*.106),shade,9,7)
-        if MODEL['key'] != 'prowler':
+        if MODEL['key'] in ('runner','brute'):
             oval('head','Lower cheek',(side*h*.49,y_offset+h*.61,h*.79),
                  (h*.26,h*.19,h*.16),skin,13,8)
         brow=[(side*h*.22,y_offset+h*1.141,h*.987),
@@ -320,7 +316,7 @@ def face(p):
                 x=(i-3.5)*h*.176
                 oval('head','Swept fringe',
                      (x,y_offset+h*(1.59+i*.031),h*(.878-abs(i-3.6)*.028)),
-                     (h*.139,h*(.283-abs(i-2)*.017),h*.13),hair if i%3 else '#352820',10,7)
+                     (h*.139,h*(.283-abs(i-2)*.017),h*.13),hair if i%3 else '#eac77a',10,7)
         else:
             oval('head','Trimmed beard',(0,y_offset+h*.192,h*.606),(h*.66,h*.187,h*.24),
                  '#4e3830',19,8)
@@ -396,7 +392,7 @@ def arms(p):
             px=hx+(i-1)*r*.25
             seam(l,'Knuckle crease',[(px,hy-hand_length*.27,crease_z),(px-side*.003,hy-hand_length*.40,crease_z-.003)],
                  .0017,handshade)
-        if MODEL['key'] in ('child','runner'):
+        if MODEL['key'] == 'runner':
             span(u,'Weather visibility stitching',
                  (offset*.25+side*r*.80,-base*.33,-r*.53),(offset*.25+side*r*.85,-base*.44,-r*.50),
                  .0043,p['detail'])

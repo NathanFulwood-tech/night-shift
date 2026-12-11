@@ -431,28 +431,48 @@
       this.labels.push({ exit, halo, sign });
     }
 
-    rig(type) {
+    rig(type, model = type) {
       const group = new THREE.Group();
       const joints = {};
-      const rig = window.CharacterGeometry?.[type];
+      const rig = window.CharacterGeometry?.[model];
       if (rig) {
         for (const part of rig.parts) {
           const joint = new THREE.Group();
           joint.position.fromArray(part.pivot);
           joints[part.name] = joint;
-          const modelKey = type + ":" + part.name;
+          const modelKey = model + ":" + part.name;
           if (!this.models.has(modelKey)) {
             const geometry = new THREE.BufferGeometry();
-            geometry.setAttribute("position", new THREE.Float32BufferAttribute(part.vertices, 3));
-            geometry.setAttribute("normal", new THREE.Float32BufferAttribute(part.normals, 3));
-            const coords = new Float32Array(part.vertices.length / 3 * 2);
-            for (let vertex = 0; vertex < part.vertices.length / 3; vertex++) {
+            const bytes = data => Uint8Array.from(atob(data), character => character.charCodeAt(0)).buffer;
+            const vertices = part.packed ? Float32Array.from(new Int16Array(bytes(part.vertices)), value => value / 10000) : part.vertices;
+            const normals = part.packed
+              ? new THREE.BufferAttribute(new Int16Array(bytes(part.normals)), 3, true)
+              : new THREE.Float32BufferAttribute(part.normals, 3);
+            geometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+            geometry.setAttribute("normal", normals);
+            if (part.indices) geometry.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(part.indices)), 1));
+            const coords = new Float32Array(vertices.length / 3 * 2);
+            for (let vertex = 0; vertex < vertices.length / 3; vertex++) {
               const offset = vertex * 3;
-              coords[vertex * 2] = part.vertices[offset] * 5 + part.vertices[offset + 2] * 4;
-              coords[vertex * 2 + 1] = part.vertices[offset + 1] * 6;
+              coords[vertex * 2] = vertices[offset] * 5 + vertices[offset + 2] * 4;
+              coords[vertex * 2 + 1] = vertices[offset + 1] * 6;
             }
-            geometry.setAttribute("uv", new THREE.BufferAttribute(coords, 2));
-            const rgb = new Float32Array(part.vertices.length);
+            geometry.setAttribute("uv", part.uv
+              ? new THREE.BufferAttribute(new Uint16Array(bytes(part.uv)), 2, true)
+              : new THREE.BufferAttribute(coords, 2));
+            if (part.texture) {
+              const map = new THREE.TextureLoader().load(part.texture);
+              map.colorSpace = THREE.SRGBColorSpace;
+              geometry.userData.portraitMaterial = new THREE.MeshStandardMaterial({ map, roughness: .87 });
+            }
+            const rgb = new Float32Array(vertices.length);
+            if (part.colours) {
+              const color = new THREE.Color();
+              for (let v = 0; v < vertices.length / 3; v++) {
+                color.setHex(parseInt(part.colours.slice(v * 6, v * 6 + 6), 16));
+                color.toArray(rgb, v * 3);
+              }
+            }
             for (const surface of part.groups) {
               const color = new THREE.Color(surface.color);
               const end = (surface.start + surface.count) * 3;
@@ -465,14 +485,17 @@
             geometry.setAttribute("color", new THREE.BufferAttribute(rgb, 3));
             this.models.set(modelKey, geometry);
           }
-          joint.add(new THREE.Mesh(this.models.get(modelKey), part.name === "head" ? this.characterMaterial : this.clothingMaterial));
+          const head = ["head", "face", "hair"].includes(part.name);
+          const geometry = this.models.get(modelKey);
+          joint.add(new THREE.Mesh(geometry, geometry.userData.portraitMaterial ||
+            (head ? this.characterMaterial : this.clothingMaterial)));
         }
         for (const part of rig.parts) (joints[part.parent] || group).add(joints[part.name]);
       } else {
         const child = type === "child";
-        const color = ({ child: "#b78545", brute: "#72483a", runner: "#506c72", prowler: "#646044" })[type];
+        const color = ({ child: "#c72e3a", brute: "#72483a", runner: "#506c72", prowler: "#646044" })[type];
         this.shape(new THREE.CapsuleGeometry(.23, child ? .64 : .86, 5, 11), this.material(color), 0, child ? .7 : .9, 0, group);
-        this.shape(new THREE.SphereGeometry(.167, 16, 12), this.material("#a57059"), 0, child ? 1.29 : 1.58, 0, group);
+        this.shape(new THREE.SphereGeometry(.167, 16, 12), this.material(child ? "#f0c29e" : "#a57059"), 0, child ? 1.29 : 1.58, 0, group);
       }
       if (!this.shadowTexture) {
         const plate = document.createElement("canvas");
@@ -645,11 +668,22 @@
       const entries = [["child", game.player, true], ...game.robbers.map(actor => [String(actor.id), actor, false])];
       for (const [key, actor, player] of entries) {
         const type = player ? "child" : actor.type;
+        const model = actor.model || type;
         let rendered = this.actorMeshes.get(key);
-        if (!rendered || rendered.type !== type) {
-          if (rendered) this.scene.remove(rendered.group, rendered.shadow, rendered.marked, rendered.carrierMark);
-          rendered = this.rig(type);
-          rendered.type = type;
+        if (!rendered || rendered.model !== model) {
+          if (rendered) {
+            this.scene.remove(rendered.group, rendered.shadow);
+            rendered.shadow.geometry.dispose();
+            rendered.shadow.material.dispose();
+            for (const label of [rendered.marked, rendered.carrierMark]) {
+              if (!label) continue;
+              this.scene.remove(label);
+              label.material.map.dispose();
+              label.material.dispose();
+            }
+          }
+          rendered = this.rig(type, model);
+          rendered.model = model;
           this.actorMeshes.set(key, rendered);
         }
         const point = world(actor.x, actor.y, this.level(actor.x, actor.y));

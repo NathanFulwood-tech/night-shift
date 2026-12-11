@@ -227,7 +227,7 @@
       }
     }
 
-    function tree(x, y, base, height, radius, packages) {
+    function tree(x, y, base, height, radius, packages, topper = true) {
       const ornaments = ["#af3543", "#e3bc63", "#e2d2ac", "#984352", "#aacc9c"];
       solid("cylinder", x, y, base + .32, [.073, .62, .073], "#6f4936", { shadow: true });
       solid("lathe", x, y, base + .1, [.24, .18, .24], "#7a443d", { shadow: true });
@@ -261,7 +261,7 @@
           }
         }
       }
-      solid("star", x, y, base + height - .03, [.17,.17,.16], "#edbd72",
+      if (topper) solid("star", x, y, base + height - .03, [.17,.17,.16], "#edbd72",
         { glow: true, rotation: [0, -.69, .11] });
       if (packages) gifts(x, y, base, packages);
     }
@@ -484,7 +484,7 @@
       lamp(211,196,.66,palette.paper);
       picture(px+63,py+214,base+1.41,45,.52,Math.PI);
       picture(px+119,py+214,base+1.42,39,.48,Math.PI);
-      tree(px+211,py+46,base,2.37,.64,6);
+      tree(px+211,py+46,base,2.37,.64,6,false);
     }
 
     function furnishUpper(room, base) {

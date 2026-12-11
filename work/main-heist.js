@@ -26,12 +26,13 @@
     $("look").hidden = true;
   }
   const keys = new Set();
-  const moves = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyQ", "KeyR"]);
-  const actions = { KeyJ: "punch", KeyK: "kick", KeyC: "counter", KeyE: "item", KeyG: "trap", KeyH: "trigger-trap", KeyV: "secure", Space: "dash" };
+  const moves = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyQ", "KeyR"]);
+  const actions = { KeyA: "punch", KeyS: "kick", KeyC: "secure", KeyV: "trap", KeyX: "counter", KeyE: "item", KeyH: "trigger-trap", Space: "dash" };
   const roomStates = { stashed: "In room", carried: "Taken", saved: "Banked", dropped: "Dropped", held: "With you", inactive: "", escaped: "Lost" };
   const stateNames = { ready: "House perimeter", exploring: "Exploring", playing: "Intrusion active", between: "Floor secure", won: "House secured", lost: "Defense failed", paused: "Paused", graphics: "Graphics paused" };
   const status = $("stagebar");
   const dialog = $("sound-settings");
+  const castDialog = $("cast-dialog");
   const overlay = $("overlay");
   const continueButton = $("continue");
   const roomList = $("rooms");
@@ -167,19 +168,26 @@
     }
     document.exitPointerLock?.();
     const lostLoot = game.escaped > 0;
+    const briefing = game.briefing;
     const copies = {
-      ready: ["Blackthorn House", "Night Shift", "Steal the gifts back and carry them to the safe. Robbers get back up, so use gadgets and combat to buy time. Press V to grab or bank a gift.", "Start game"],
+      ready: ["Blackthorn Lane · " + briefing.chapter, "Night Shift", briefing.briefing, "Start game"],
       paused: ["Game paused", "Hold position", "The house is quiet until you resume.", "Resume"],
       graphics: ["Game paused", "Restoring third person", "Your run is paused while the browser restores 3D graphics. You can wait here or choose the tactical map.", "Waiting for graphics"],
-      between: ["Wave " + game.wave + " cleared", "Gifts banked", (game.wave === 1 ? "Next up: two robbers already have the gifts. Intercept both." : "Next up: the power is out. Find the heirloom upstairs and restore power in the basement."), "Next wave"],
-      lost: ["Run ended", lostLoot ? "Loot escaped" : "You went down", game.lossReason || (lostLoot ? "A robber reached an exit with the valuables." : "Your health reached zero."), "Try again"],
-      won: ["All three waves cleared", "House secured", "All mission gifts are locked in the safe. Final score " + game.score + ".", "Play again"]
+      between: [briefing.chapter, briefing.title, briefing.briefing, "Next wave"],
+      lost: ["Christmas Eve", lostLoot ? "Loot escaped" : "You went down", lostLoot ? "A door slams. By the time you reach it, there’s nothing outside but fresh footprints in the snow. " + game.lossReason : "The room blurs. The last thing you hear is the front door opening. " + game.lossReason, "Try again"],
+      won: ["Christmas Day · 12:01 a.m.", "Stratentran retreated", "The last of Stratentran slips away down Blackthorn Lane. Mum’s home. Together you put Gran’s silver star on top of the tree and the four gifts underneath. Mum winds the music box. You both know the tune. Final score " + game.score + ".", "Play again"]
     };
     const [eyebrow, title, copy, button] = copies[state];
     overlay.classList.toggle("center", state !== "ready");
     $("eyebrow").textContent = eyebrow;
     $("overlay-title").textContent = title;
     $("overlay-copy").textContent = copy;
+    const transition = $("overlay-transition");
+    transition.hidden = state !== "between";
+    transition.textContent = transition.hidden ? "" : game.storyBeat;
+    const task = $("overlay-task");
+    task.hidden = state !== "ready" && state !== "between";
+    task.textContent = task.hidden ? "" : briefing.objective;
     continueButton.disabled = state === "graphics";
     continueButton.replaceChildren(document.createTextNode(button + " "));
     const arrow = document.createElement("span");
@@ -187,9 +195,10 @@
     arrow.textContent = "→";
     continueButton.append(arrow);
     $("explore").hidden = state !== "ready";
+    $("meet-gang").hidden = state !== "ready";
     $("graphics-map").hidden = state !== "graphics";
     $("restart").hidden = state !== "paused" || game.status !== "playing";
-    $("announce").textContent = state === "ready" ? "" : title + ". " + copy;
+    $("announce").textContent = state === "ready" ? "" : title + ". " + copy + (task.hidden ? "" : " " + task.textContent);
     if (state !== "ready" && !dialog.open) {
       (state === "graphics" ? $("graphics-map") : continueButton).focus({ preventScroll: true });
     }
@@ -228,6 +237,8 @@
     const roomName = staircase ? staircase.name : room ? room.name : "Blackthorn House";
     const gadget = game.nearbyTrap;
     const mission = game.mission;
+    const objective = game.objective;
+    const beat = game.status === "playing" ? game.storyBeat : "";
     const prompt = game.status === "playing" ? game.interaction || "" : "";
     const bag = player.bag;
     const remote = game.status === "playing" ? game.remoteTrap : null;
@@ -240,7 +251,7 @@
       return { loot, label: exit ? "To " + exit : countdown ? countdown + "s" : roomStates[loot] };
     });
     const proximity = !held && game.status === "playing" ? game.nearbyObject : null;
-    const snapshot = [mission.title, mission.banked, mission.objective, mission.safe.locked, prompt, Boolean(bag), game.status, game.wave, health, player.maxHp, held?.id, proximity?.id, gadget?.id, gadget?.armed, remote?.id, chase, game.traps.filter(trap => trap.armed && !trap.used).length, roomName, game.message, ...roomStatuses.map(r => r.label)].join("|");
+    const snapshot = [mission.title, mission.banked, objective, beat, mission.safe.locked, prompt, bag?.id, game.status, game.wave, health, player.maxHp, held?.id, proximity?.id, gadget?.id, gadget?.armed, remote?.id, chase, game.traps.filter(trap => trap.armed && !trap.used).length, roomName, game.message, ...roomStatuses.map(r => r.label)].join("|");
     if (snapshot === previousHud) return;
     previousHud = snapshot;
     $("location").textContent = roomName;
@@ -248,18 +259,18 @@
     $("health").value = health;
     $("health").max = player.maxHp;
     $("health").classList.toggle("low", player.hp < player.maxHp * 0.35);
-    $("held").textContent = bag ? "Rescued gift" : held?.name || "Empty";
+    $("held").textContent = bag?.label || held?.name || "Empty";
     $("mission-title").textContent = mission.title;
     $("mission-progress").textContent = mission.banked + " / " + mission.total + " banked";
-    $("mission-note").textContent = mission.safe.locked
-      ? "Restore power in the basement to unlock the kitchen safe."
-      : bag ? "Take the gift to the kitchen safe." : mission.objective || mission.briefing;
+    if ($("mission-note").textContent !== objective) $("mission-note").textContent = objective;
+    $("safe-status").hidden = !mission.breaker;
+    $("safe-status").textContent = mission.safe.locked ? "Kitchen safe · power off" : "Kitchen safe · power restored";
     $("action-prompt").textContent = prompt;
     $("action-prompt").hidden = !prompt;
     const itemEffects = { quick: "quick, long range", stagger: "staggers on impact", reusable: "can be picked up again", slow: "slows on impact" };
-    $("itemdetail").textContent = held
-      ? "E throws · " + (itemEffects[held.effect] || "aim at an intruder")
-      : proximity ? "E picks up " + proximity.name.toLowerCase() : "E picks up a nearby object";
+    $("itemdetail").textContent = bag ? "C puts down or banks the gift" : held
+      ? "C drops · E throws · " + (itemEffects[held.effect] || "aim at an intruder")
+      : proximity ? "C picks up " + proximity.name.toLowerCase() : "C picks up nearby objects and gifts";
     $("wave").textContent = "Wave " + game.wave + " / " + game.maxWaves;
     [...$("wave-count").children].forEach((mark, i) => {
       mark.classList.toggle("current", i + 1 === game.wave && game.status !== "won");
@@ -278,18 +289,21 @@
       }
       const { loot, label } = roomStatuses[index];
       row.name.parentElement.hidden = loot === "inactive";
-      row.name.textContent = room.name;
+      row.name.textContent = room.loot.label || room.name;
       row.indicator.className = "room-state " + loot;
       row.indicator.textContent = label;
     });
     const armed = game.traps.filter(trap => trap.armed && !trap.used).length;
     const localHint = gadget && (game.status === "playing" || game.status === "exploring")
-      ? "G " + (gadget.armed ? "disarms " : "arms ") + gadget.name
-      : armed ? armed + (armed === 1 ? " gadget armed" : " gadgets armed") : "G arms a nearby gadget";
+      ? "V " + (gadget.armed ? "disarms " : "arms ") + gadget.name
+      : armed ? armed + (armed === 1 ? " trap armed" : " traps armed") : "V sets a nearby trap";
     $("trap-hint").textContent = remote ? localHint + " · H triggers " + (gadget === remote ? "it now" : remote.name) : localHint;
     $("chase-alert").textContent = chase;
     $("chase-alert").hidden = !chase;
     $("message").textContent = game.message || "Keep the valuables inside.";
+    $("message").hidden = Boolean(beat) && game.message === beat;
+    $("story-beat").hidden = !beat;
+    $("story-beat").textContent = beat || "";
     sound.update?.({ intensity: Math.min(1, (game.wave - 1) * 0.24 + (1 - player.hp / player.maxHp) * 0.35 + (game.threat?.robber.loot ? 0.25 : 0)) });
   }
 
@@ -297,8 +311,8 @@
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
     if (canMove()) {
-      position.x = Number(keys.has("KeyD") || keys.has("ArrowRight")) - Number(keys.has("KeyA") || keys.has("ArrowLeft"));
-      position.y = Number(keys.has("KeyS") || keys.has("ArrowDown")) - Number(keys.has("KeyW") || keys.has("ArrowUp"));
+      position.x = Number(keys.has("ArrowRight")) - Number(keys.has("ArrowLeft"));
+      position.y = Number(keys.has("ArrowDown")) - Number(keys.has("ArrowUp"));
       if (view === "3d") {
         scene.rotate((Number(keys.has("KeyR")) - Number(keys.has("KeyQ"))) * dt * 2.25);
       }
@@ -368,6 +382,23 @@
   }
 
   continueButton.addEventListener("click", () => begin());
+  for (const [index, [name, role, detail]] of Object.values(window.Stratentran).entries()) {
+    const card = document.createElement("li");
+    const portrait = document.createElement("span");
+    portrait.className = "gang-portrait";
+    portrait.style.backgroundPosition = [0, 100 / 3, 200 / 3, 100][index % 4] + "% " + (index < 4 ? "0%" : "100%");
+    portrait.setAttribute("aria-hidden", "true");
+    const title = document.createElement("strong");
+    title.textContent = name;
+    const job = document.createElement("span");
+    job.className = "label";
+    job.textContent = role;
+    const description = document.createElement("p");
+    description.textContent = detail;
+    card.append(portrait, title, job, description);
+    $("gang-list").append(card);
+  }
+  $("meet-gang").addEventListener("click", () => castDialog.showModal());
   $("explore").addEventListener("click", () => {
     void sound.unlock();
     game.explore();
@@ -398,7 +429,7 @@
   });
 
   document.addEventListener("keydown", event => {
-    if (event.metaKey || event.ctrlKey || event.altKey || dialog.open) return;
+    if (event.metaKey || event.ctrlKey || event.altKey || dialog.open || castDialog.open) return;
     if (event.code === "Escape" && (game.status === "playing" || game.status === "exploring")) {
       event.preventDefault();
       if (!event.repeat && viewState() !== "graphics") setPause(!paused);

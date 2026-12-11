@@ -58,7 +58,7 @@
     { id: 'mainhall', name: 'Main hall', x: 300, y: 245, w: 360, h: 116, elevation: 0, color: '#78614f', rhythm: 1,
       spawn: [391, 325], loot: [620, 280], items: [['vase', 540, 326], ['plant', 615, 333]], trap: ['decoy', 448, 304], exit: 0 },
     { id: 'living', name: 'Living room', x: 660, y: 202, w: 256, h: 219, elevation: 0, color: '#656c53', rhythm: 4,
-      spawn: [815, 263], loot: [872, 373], items: [['vase', 728, 327], ['lamp', 860, 350]], trap: ['snow', 841, 303], exit: 1 },
+      spawn: [815, 263], loot: [852, 267], items: [['vase', 728, 327], ['lamp', 860, 350]], trap: ['snow', 841, 303], exit: 1 },
     { id: 'upperhall', name: 'Upstairs hall', x: 340, y: 48, w: 320, h: 88, elevation: UPPER_FLOOR, color: '#655d59', rhythm: 2,
       spawn: [399, 95], loot: [588, 84], items: [['mug', 471, 97], ['plant', 609, 109]], trap: ['snow', 500, 93], exit: 0 },
     { id: 'bedroom', name: 'Bedroom', x: 660, y: 48, w: 256, h: 130, elevation: UPPER_FLOOR, color: '#78675c', rhythm: 3,

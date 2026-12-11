@@ -16,15 +16,20 @@
 .viewport[data-view="3d"] #scene-canvas{touch-action:none}
 .viewport[data-view="3d"] #reticle{display:block}
 #reticle{display:none;position:absolute;inset:49% auto auto 50%;width:9px;height:9px;border:1px solid #f3efda;color:#eee;box-shadow:0 0 3px #000;border-radius:50%;pointer-events:none;opacity:.75}
-.viewport:has(.overlay:not([hidden])) #reticle,.viewport:has(.overlay:not([hidden])) #action-prompt{position:absolute;z-index:1;bottom:19px;left:50%;transform:translateX(-50%);margin:0;padding:8px 11px;max-width:68%;text-align:center;background:#202820f0;color:#fff1ca;border:1px solid #9fb986;border-radius:6px;font:700 12px var(--mono);pointer-events:none}
-.viewport:has(.overlay:not([hidden])) #action-prompt{display:none}
-#chase-alert{display:none}
+#action-prompt{position:absolute;z-index:1;bottom:19px;left:50%;transform:translateX(-50%);margin:0;padding:8px 11px;max-width:68%;text-align:center;background:#202820f0;color:#fff1ca;border:1px solid #9fb986;border-radius:6px;font:700 12px var(--mono);pointer-events:none}
+.viewport:has(.overlay:not([hidden])) #reticle,.viewport:has(.overlay:not([hidden])) #action-prompt{display:none}
 #chase-alert{position:absolute;z-index:1;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:86%;margin:0;padding:6px 11px;border:1px solid #edb975;border-radius:5px;background:#281c17ec;color:#ffe6c2;font-size:clamp(10px,1.2vw,14px);text-align:center;pointer-events:none}
 #map-toggle[aria-pressed="true"],#look[aria-pressed="true"]{color:var(--lime);border-color:var(--lime)}
 #start-wave{font:700 10px var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 8px;white-space:nowrap}
 @media(pointer:coarse){#look{display:none}}
 @media(max-width:440px){.actions{gap:4px}.actions .icon{width:30px;height:32px}}
 .overlay{position:absolute;inset:0;display:grid;align-items:center;justify-items:start;background:linear-gradient(90deg,#0b120eea 0,#0c130ec4 38%,#0c130e20 100%);padding:clamp(16px,5.5%,68px);overflow:auto}.overlay.center{background:#0a100ec7;justify-items:center;text-align:center}.overlay-content{max-width:500px}.eyebrow{font:700 clamp(9px,1vw,12px) var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--lime);margin:0 0 10px}.overlay h1{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:900;font-size:clamp(38px,7.2vw,98px);line-height:.92;letter-spacing:-.07em;margin:0;text-wrap:balance}.overlay.center h1{font-size:clamp(32px,5vw,68px)}.overlay p:not(.eyebrow){font-size:clamp(12px,1.45vw,17px);max-width:340px;margin:14px 0 20px;color:#d2d9cc;text-wrap:pretty}.overlay.center p{margin-inline:auto}.overlay-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.overlay.center .overlay-buttons{justify-content:center}
+.overlay #overlay-task{border-top:1px solid var(--line);padding-top:12px;color:#fff1ca;font-weight:700}
+.overlay #overlay-transition{font-size:clamp(11px,1.2vw,14px);color:var(--amber);margin-bottom:8px}
+.roomcard #mission-note{color:var(--ink);font-size:13px;line-height:1.4;margin-bottom:8px}
+#safe-status{color:var(--amber);font-weight:700;margin-bottom:8px}
+#story-beat{display:block;margin-bottom:6px;color:#f6e4bd}
+#message{color:#c6cfc3}
 .primary,.secondary,.touch button{border:1px solid transparent;border-radius:7px;padding:9px 15px;font-weight:700}.primary{background:var(--lime);color:#1a2615}.primary:hover{background:#e3f8bc}.primary span{margin-left:14px}.secondary,.touch button{background:#232c23;color:var(--ink);border-color:#465141}
 .side{display:grid;gap:11px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 14px}.cardhead{justify-content:space-between;gap:8px}.label{font:700 10px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.value{font:700 13px var(--mono);color:var(--ink);white-space:nowrap}.meter{display:block;width:100%;height:7px;background:#31392f;border:0;border-radius:3px;overflow:hidden;margin-top:9px;appearance:none}.meter::-webkit-progress-bar{background:#31392f}.meter::-webkit-progress-value{background:var(--lime)}.meter::-moz-progress-bar{background:var(--lime)}.meter.low::-webkit-progress-value{background:var(--danger)}.meter.low::-moz-progress-bar{background:var(--danger)}.inventory{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}.inventory strong{font-size:13px}.itemdetail{color:var(--muted);font-size:11px;min-height:14px;margin-top:3px}.wave-count{display:flex;gap:4px}.wave-count i{width:14px;height:4px;background:#434e3f;border-radius:2px}.wave-count i.current{background:var(--lime)}.wave-count i.done{background:#7f9a62}.rooms{list-style:none;margin:7px 0 0;padding:0}.rooms li{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 0;border-bottom:1px solid #2a332a;font-size:12px}.rooms li:last-child{border-bottom:0;padding-bottom:0}.room-state{font:10px var(--mono);color:var(--muted);text-transform:uppercase;white-space:nowrap}.room-state.carried{color:var(--amber)}.room-state.saved{color:var(--lime)}.room-state.escaped{color:var(--danger)}.brief{padding-top:11px;padding-bottom:11px;min-height:56px;font-size:12px;color:#d5dbcf}.brief b{display:block;margin-bottom:3px}.brief p{margin:7px 0 0;padding-top:6px;border-top:1px solid var(--line);color:#e9c5a5}
 .keys{display:flex;align-items:center;gap:6px 16px;padding:13px 2px 0;flex-wrap:wrap;font-size:11px;color:var(--muted)}.key{gap:5px;white-space:nowrap}kbd{font:700 10px var(--mono);background:#222923;border:1px solid #3b473b;color:var(--ink);border-radius:4px;padding:2px 5px}.keys .hint{margin-left:auto}.touch{display:none;padding:9px 10px;border-top:1px solid var(--line);background:var(--surface);justify-content:space-between;gap:8px;touch-action:none}.dpad,.touch-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.dpad{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,34px)}.touch button{font:700 11px var(--mono);padding:6px 8px;min-height:34px;touch-action:none;user-select:none}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1}
@@ -34,6 +39,7 @@ dialog{width:min(92vw,390px);border:1px solid #475345;border-radius:12px;backgro
 @media(max-width:760px){.shell{padding:12px 12px 20px}.layout{grid-template-columns:1fr}.topbar{padding-bottom:11px}.side{grid-template-columns:1fr 1fr}.side .roomcard{grid-row:span 2}.keys .hint{display:none}.stagebar{font-size:9px}.signature small{font-size:9px}.overlay{padding:4.5%}.overlay p:not(.eyebrow){margin:8px 0 12px}}
 @media(max-width:440px){.side{grid-template-columns:1fr}.side .roomcard{grid-row:auto}.rooms{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.overlay h1{font-size:36px}.overlay p:not(.eyebrow){font-size:11px}.primary,.secondary{font-size:12px;padding:6px 9px}.signature{gap:6px}.signature strong{font-size:14px}.mark{width:31px;height:31px}}
 @media(pointer:coarse){.touch{display:flex}.keys{display:none}}
+#cast-dialog{width:min(92vw,690px);max-height:86dvh}#cast-dialog h2{margin-bottom:6px}#cast-dialog form>p{margin:0 0 14px;color:var(--muted);font-size:14px}.gang-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px;margin:0;padding:0;list-style:none}.gang-list li{display:grid;grid-template-columns:70px 1fr;grid-template-rows:auto auto 1fr;column-gap:10px;align-items:start;padding:9px;border:1px solid var(--line);border-radius:8px}.gang-portrait{grid-row:1/4;width:70px;height:90px;border-radius:5px;background:var(--gang-portraits) no-repeat;background-size:400% 200%}.gang-list .label{letter-spacing:.05em;margin-top:2px}.gang-list p{color:var(--muted);margin:4px 0 0;font-size:12px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -41,7 +47,7 @@ dialog{width:min(92vw,390px);border:1px solid #475345;border-radius:12px;backgro
 <header class="topbar">
   <div class="signature">
     <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7M6 10v10h12V10M10 20v-6h4v6"/></svg></div>
-    <div><strong>Night Shift</strong><small>Blackthorn House · Christmas Eve</small></div>
+    <div><strong>Night Shift</strong><small>Suburban Chicago · Christmas Eve</small></div>
   </div>
   <div class="actions">
     <button id="pause" class="icon" type="button" aria-label="Pause" title="Pause (Esc)" disabled><svg viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg></button>
@@ -55,7 +61,7 @@ dialog{width:min(92vw,390px);border:1px solid #475345;border-radius:12px;backgro
   <section class="stage" aria-label="Game">
     <div class="stagebar" id="stagebar"><span><i class="signal"></i><span id="operation">House perimeter</span></span><button id="start-wave" class="primary" type="button" hidden>Start wave</button><span id="location">Ground floor</span></div>
     <div class="viewport" id="viewport" data-view="3d">
-      <canvas id="scene-canvas" tabindex="0" aria-label="Third-person view of Blackthorn House. Move with WASD or arrows, turn with Q and R, or enable mouse look with L."></canvas>
+      <canvas id="scene-canvas" tabindex="0" aria-label="Third-person view of Blackthorn House. Move with the arrow keys, turn with Q and R, or enable mouse look with L."></canvas>
       <canvas id="map-canvas" width="960" height="600" tabindex="0" aria-label="Tactical map of Blackthorn House"></canvas>
       <i id="reticle" aria-hidden="true"></i>
       <p id="chase-alert" role="status" hidden></p>
@@ -64,10 +70,13 @@ dialog{width:min(92vw,390px);border:1px solid #475345;border-radius:12px;backgro
         <div class="overlay-content">
           <p class="eyebrow" id="eyebrow">Blackthorn House</p>
           <h1 id="overlay-title">Night Shift</h1>
-          <p id="overlay-copy">Steal the gifts back and carry them to the safe. Robbers get back up, so use gadgets and combat to buy time. Press V to grab or bank a gift.</p>
+          <p id="overlay-transition" hidden></p>
+          <p id="overlay-copy"></p>
+          <p id="overlay-task" hidden></p>
           <div class="overlay-buttons">
             <button class="primary" id="continue" type="button">Start game <span aria-hidden="true">→</span></button>
             <button class="secondary" id="explore" type="button">Explore house</button>
+            <button class="secondary" id="meet-gang" type="button" aria-haspopup="dialog">Meet Stratentran</button>
             <button class="secondary" id="graphics-map" type="button" hidden>Use tactical map</button>
             <button class="secondary" id="restart" type="button" hidden>Restart run</button>
           </div>
@@ -79,7 +88,7 @@ dialog{width:min(92vw,390px);border:1px solid #475345;border-radius:12px;backgro
     <button type="button" data-move="ArrowUp" aria-label="Move up">↑</button><button type="button" data-move="ArrowLeft" aria-label="Move left">←</button><button type="button" data-move="ArrowDown" aria-label="Move down">↓</button><button type="button" data-move="ArrowRight" aria-label="Move right">→</button>
   </div>
   <div class="touch-actions">
-    <button type="button" data-act="punch">Punch</button><button type="button" data-act="kick">Kick</button><button type="button" data-act="counter">Counter</button><button type="button" data-act="item">Throw</button><button type="button" data-act="secure">Gift</button><button type="button" data-act="dash">Dodge</button><button type="button" data-act="trap">Arm</button><button type="button" data-act="trigger-trap">Trigger</button>
+    <button type="button" data-act="punch">Punch</button><button type="button" data-act="kick">Kick</button><button type="button" data-act="counter">Counter</button><button type="button" data-act="item">Throw</button><button type="button" data-act="secure">Carry / drop</button><button type="button" data-act="dash">Dodge</button><button type="button" data-act="trap">Set trap</button><button type="button" data-act="trigger-trap">Trigger</button>
   </div>
 </div>
   </section>
@@ -88,21 +97,23 @@ dialog{width:min(92vw,390px);border:1px solid #475345;border-radius:12px;backgro
       <div class="cardhead"><span class="label">Health</span><span class="value" id="health-text">100 / 100</span></div>
       <progress class="meter" id="health" value="100" max="100" aria-label="Health"></progress>
       <div class="cardhead inventory"><span class="label">Carrying</span><strong id="held">Empty</strong></div>
-      <div class="itemdetail" id="itemdetail">E picks up a nearby object</div>
+      <div class="itemdetail" id="itemdetail">C picks up nearby objects and gifts</div>
     </section>
     <section class="card roomcard">
       <div class="cardhead"><strong id="mission-title">Gift rescue</strong><span class="label" id="mission-progress">0 / 2 banked</span></div>
-      <p id="mission-note" class="itemdetail">Bring gifts to the kitchen safe.</p>
+      <p id="mission-note" class="itemdetail" aria-live="polite">Bring gifts to the kitchen safe.</p>
+      <p id="safe-status" class="itemdetail" hidden></p>
       <div class="cardhead"><span class="label" id="wave">Wave 1 / 3</span><span class="wave-count" id="wave-count" aria-hidden="true"><i></i><i></i><i></i></span></div>
       <ul class="rooms" id="rooms"></ul>
     </section>
-    <section class="card brief"><b class="label">Objective</b><span id="message">Keep the valuables inside.</span><p id="trap-hint" class="itemdetail">G arms a nearby gadget</p></section>
+    <section class="card brief"><b class="label">What’s happening</b><span id="story-beat" hidden></span><span id="message">Keep the valuables inside.</span><p id="trap-hint" class="itemdetail">V sets a nearby trap</p></section>
   </aside>
 </div>
 <div class="keys" aria-label="Keyboard controls">
-  <span class="key"><kbd>WASD</kbd> Move</span>
-  <span class="key"><kbd>J</kbd> Punch</span><span class="key"><kbd>K</kbd> Kick</span><span class="key"><kbd>C</kbd> Counter</span>
-  <span class="key"><kbd>V</kbd> Grab / bank gift</span><span class="key"><kbd>E</kbd> Pick up / throw</span><span class="key"><kbd>G</kbd> Arm</span><span class="key"><kbd>H</kbd> Trigger</span><span class="key"><kbd>Space</kbd> Dodge</span>
+  <span class="key"><kbd>↑ ↓ ← →</kbd> Move</span>
+  <span class="key"><kbd>C</kbd> Carry / drop</span><span class="key"><kbd>V</kbd> Set trap</span>
+  <span class="key"><kbd>A</kbd> Punch</span><span class="key"><kbd>S</kbd> Kick</span>
+  <span class="key"><kbd>X</kbd> Counter</span><span class="key"><kbd>E</kbd> Throw</span><span class="key"><kbd>H</kbd> Trigger trap</span><span class="key"><kbd>Space</kbd> Dodge</span>
   <span class="key hint"><kbd>Q</kbd> <kbd>R</kbd> Turn camera · <kbd>L</kbd> Mouse look</span>
 </div>
 <p class="sr" id="announce" aria-live="polite"></p>
@@ -114,6 +125,14 @@ dialog{width:min(92vw,390px);border:1px solid #475345;border-radius:12px;backgro
     <label class="settings-row">Music <input type="range" id="music-volume" min="0" max="100" value="40"></label>
     <label class="settings-row">Effects <input type="range" id="effects-volume" min="0" max="100" value="75"></label>
     <label class="settings-row">Mute <input type="checkbox" id="muted"></label>
+    <button type="submit" class="primary">Done</button>
+  </form>
+</dialog>
+<dialog id="cast-dialog" aria-labelledby="cast-title">
+  <form method="dialog">
+    <h2 id="cast-title">The Stratentran Gang</h2>
+    <p>The UK’s baddest robbers. One Christmas Eve in suburban Chicago.</p>
+    <ul id="gang-list" class="gang-list"></ul>
     <button type="submit" class="primary">Done</button>
   </form>
 </dialog>

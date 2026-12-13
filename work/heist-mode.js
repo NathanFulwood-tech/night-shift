@@ -41,7 +41,7 @@
       cleared: 'The safe clicks shut. Plunderin’ POB radios, “Right, change of plan.” The whole house goes dark.',
       gifts: { mainhall: 'Brass mantel clock', basement: 'Box of letters' },
       targets: ['mainhall', 'basement'],
-      departures: [4.5, 16]
+      departures: [7, 26]
     },
     {
       title: 'Lights out',
@@ -259,7 +259,7 @@
     }
 
     dropGift(gift, position) {
-      Object.assign(gift, { x: position.x, y: position.y, state: 'dropped', reclaimAt: this.waveTime + 2.65 });
+      Object.assign(gift, { x: position.x, y: position.y, state: 'dropped', reclaimAt: this.waveTime + 4.5 });
       this.signal('gift-drop', gift, 'player', gift.roomId);
     }
 

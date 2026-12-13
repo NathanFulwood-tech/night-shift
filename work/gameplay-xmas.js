@@ -115,7 +115,7 @@
   ];
 
   const GADGETS = {
-    confetti: { name: 'Confetti star', range: 45 },
+    confetti: { name: 'Confetti popper', range: 45 },
     snow: { name: 'Magic snow globe', range: 54 },
     decoy: { name: 'Wind-up reindeer', range: 64 }
   };
@@ -276,7 +276,7 @@
       }
 
       this.status = 'playing';
-      this.message = 'Watch the room timers. Use G to arm a gadget or H to trigger it now.';
+      this.message = 'Watch the room timers. Walk up to a gadget and press V to arm it (it fires when a robber comes close), or press H to fire the nearest one now.';
       this.signal('wave', this.player, 'player', String(this.wave));
       const opening = ({2: 'bedroom', 3: 'basement'})[this.wave];
       if (opening) {
@@ -811,6 +811,7 @@
       receiver.windup = 0;
       receiver.braced = false;
       receiver.state = 'flee';
+      receiver.departAt = Math.max(receiver.departAt || 0, this.waveTime + 3);
       this.alertChase(`Loot switched hands! ${receiver.name} is heading for the ${room.exit.name.toLowerCase()}.`,
         'handoff', receiver);
     }
@@ -907,7 +908,7 @@
           stolen.loot.state = 'escaped';
           this.escaped += 1;
           this.signal('escape', stolen.exit, 'robber', stolen.id);
-          this.lose(`The ${robber.name.toLowerCase()} escaped with the ${stolen.name.toLowerCase()} stash.`);
+          this.lose(`${robber.name} escaped with the ${stolen.name.toLowerCase()} stash.`);
         }
       } else if (room.loot.state === 'stashed' && robber.search <= 0) {
         const reach = distance(robber, room.loot);

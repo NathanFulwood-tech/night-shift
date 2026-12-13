@@ -4,7 +4,7 @@ import { dirname } from "node:path";
 const args = new Set(process.argv.slice(2));
 const isTest = args.has("--test");
 const sources = ["three.min.js", "materials3d.js", "christmas-decor.js", "characters-cast.js",
-  "art-assets.js", "gameplay-xmas.js", "heist-mode.js", "art.js", "map-heist.js", "audio.js", "audio-xmas.js", "scene-heist.js", "main-heist.js"];
+  "art-assets.js", "gameplay-xmas.js", "heist-mode.js", "art.js", "map-heist.js", "audio.js", "audio-xmas.js", "scene-heist.js", "assist-heist.js", "main-heist.js"];
 const code = await Promise.all(sources.map(file => readFile("work/" + file, "utf8")));
 const header = await readFile("work/THREE-LICENSE.txt", "utf8");
 if (isTest) code[code.length - 1] = code.at(-1).replace("  const keys = new Set();", "  window.testRun = { game, art, sound, scene };\n  const keys = new Set();");

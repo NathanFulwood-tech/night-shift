@@ -296,7 +296,7 @@
     const armed = game.traps.filter(trap => trap.armed && !trap.used).length;
     const localHint = gadget && (game.status === "playing" || game.status === "exploring")
       ? "V " + (gadget.armed ? "disarms " : "arms ") + gadget.name
-      : armed ? armed + (armed === 1 ? " trap armed" : " traps armed") : "V sets a nearby trap";
+      : armed ? armed + (armed === 1 ? " gadget armed" : " gadgets armed") : "Gadgets: walk up + V to arm";
     $("trap-hint").textContent = remote ? localHint + " · H triggers " + (gadget === remote ? "it now" : remote.name) : localHint;
     $("chase-alert").textContent = chase;
     $("chase-alert").hidden = !chase;

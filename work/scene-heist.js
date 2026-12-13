@@ -393,6 +393,7 @@
       const rim = this.material("brass");
       this.shape(new THREE.CylinderGeometry(.25, .33, .09, 20), rim, center.x, center.y + .12, center.z);
       const bulb = new THREE.MeshStandardMaterial({ color: "#e8d4ae", emissive: color, emissiveIntensity: .75, roughness: .5 });
+      (this.bulbs ||= []).push(bulb);
       this.shape(new THREE.SphereGeometry(.23, 18, 10, 0, Math.PI * 2, 0, Math.PI * .68), bulb, center.x, center.y + .08, center.z).rotation.x = Math.PI;
       this.box({ x: x - 1, y: y - 1, w: 2, h: 2, z: elevation + 2.66, d: .22, mat: "brass" });
     }
@@ -976,6 +977,7 @@
       this.light.intensity = dark ? .48 : 1.76;
       this.fill.intensity = dark ? .17 : .93;
       this.headlamp.intensity = dark ? 38 : 0;
+      for (const bulb of this.bulbs || []) bulb.emissiveIntensity = dark ? .04 : .75;
       this.headlamp.position.copy(focus);
       this.headlamp.target.position.copy(focus);
       this.headlamp.target.position.x += Math.cos(this.yaw) * 3;
@@ -1012,6 +1014,7 @@
       this.syncTraps(game, time);
       this.updateEffects(dt);
       this.updateLighting();
+      this.syncAssist?.(game, time);
       this.renderer.render(this.scene, this.camera);
     }
   }

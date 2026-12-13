@@ -12,7 +12,7 @@
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(224px,267px);gap:14px;align-items:start}.stage{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0c100e;box-shadow:0 22px 52px #0004}.stagebar{padding:10px 14px;justify-content:space-between;gap:12px;background:#181d19;border-bottom:1px solid var(--line);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}.stagebar>span:last-child{color:var(--muted);text-align:right}.signal{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px #bce68a85;margin-right:7px}.stagebar[data-state="lost"] .signal{background:var(--danger)}.viewport{position:relative;aspect-ratio:8/5;isolation:isolate;overflow:hidden}.viewport canvas{display:block;width:100%;height:100%;touch-action:none}.viewport:has(.overlay[hidden]) canvas{cursor:crosshair}
 #scene-canvas,#map-canvas{position:absolute;inset:0}
 .viewport[data-view="map"] #scene-canvas{display:none}
-.viewport[data-view="3d"] #map-canvas{left:auto;top:auto;right:12px;bottom:12px;width:21%;height:auto;aspect-ratio:8/5;border:1px solid #a4b2a488;border-radius:7px;pointer-events:none;box-shadow:0 5px 14px #0009;opacity:.93}
+.viewport[data-view="3d"] #map-canvas{left:auto;top:auto;right:12px;bottom:12px;width:30%;height:auto;aspect-ratio:8/5;border:1px solid #a4b2a488;border-radius:7px;pointer-events:none;box-shadow:0 5px 14px #0009;opacity:.93}
 .viewport[data-view="3d"] #scene-canvas{touch-action:none}
 .viewport[data-view="3d"] #reticle{display:block}
 #reticle{display:none;position:absolute;inset:49% auto auto 50%;width:9px;height:9px;border:1px solid #f3efda;color:#eee;box-shadow:0 0 3px #000;border-radius:50%;pointer-events:none;opacity:.75}
@@ -88,7 +88,7 @@ dialog{width:min(92vw,390px);border:1px solid #475345;border-radius:12px;backgro
     <button type="button" data-move="ArrowUp" aria-label="Move up">↑</button><button type="button" data-move="ArrowLeft" aria-label="Move left">←</button><button type="button" data-move="ArrowDown" aria-label="Move down">↓</button><button type="button" data-move="ArrowRight" aria-label="Move right">→</button>
   </div>
   <div class="touch-actions">
-    <button type="button" data-act="punch">Punch</button><button type="button" data-act="kick">Kick</button><button type="button" data-act="counter">Counter</button><button type="button" data-act="item">Throw</button><button type="button" data-act="secure">Carry / drop</button><button type="button" data-act="dash">Dodge</button><button type="button" data-act="trap">Set trap</button><button type="button" data-act="trigger-trap">Trigger</button>
+    <button type="button" data-act="punch">Punch</button><button type="button" data-act="kick">Kick</button><button type="button" data-act="counter">Counter</button><button type="button" data-act="item">Throw</button><button type="button" data-act="secure">Carry / drop</button><button type="button" data-act="dash">Dodge</button><button type="button" data-act="trap">Arm gadget</button><button type="button" data-act="trigger-trap">Trigger</button>
   </div>
 </div>
   </section>
@@ -106,14 +106,14 @@ dialog{width:min(92vw,390px);border:1px solid #475345;border-radius:12px;backgro
       <div class="cardhead"><span class="label" id="wave">Wave 1 / 3</span><span class="wave-count" id="wave-count" aria-hidden="true"><i></i><i></i><i></i></span></div>
       <ul class="rooms" id="rooms"></ul>
     </section>
-    <section class="card brief"><b class="label">What’s happening</b><span id="story-beat" hidden></span><span id="message">Keep the valuables inside.</span><p id="trap-hint" class="itemdetail">V sets a nearby trap</p></section>
+    <section class="card brief"><b class="label">What’s happening</b><span id="story-beat" hidden></span><span id="message">Keep the valuables inside.</span><p id="trap-hint" class="itemdetail">Gadgets: walk up + V to arm</p></section>
   </aside>
 </div>
 <div class="keys" aria-label="Keyboard controls">
   <span class="key"><kbd>↑ ↓ ← →</kbd> Move</span>
-  <span class="key"><kbd>C</kbd> Carry / drop</span><span class="key"><kbd>V</kbd> Set trap</span>
+  <span class="key"><kbd>C</kbd> Carry / drop</span><span class="key"><kbd>V</kbd> Arm gadget</span>
   <span class="key"><kbd>A</kbd> Punch</span><span class="key"><kbd>S</kbd> Kick</span>
-  <span class="key"><kbd>X</kbd> Counter</span><span class="key"><kbd>E</kbd> Throw</span><span class="key"><kbd>H</kbd> Trigger trap</span><span class="key"><kbd>Space</kbd> Dodge</span>
+  <span class="key"><kbd>X</kbd> Counter</span><span class="key"><kbd>E</kbd> Throw</span><span class="key"><kbd>H</kbd> Fire gadget</span><span class="key"><kbd>Space</kbd> Dodge</span>
   <span class="key hint"><kbd>Q</kbd> <kbd>R</kbd> Turn camera · <kbd>L</kbd> Mouse look</span>
 </div>
 <p class="sr" id="announce" aria-live="polite"></p>

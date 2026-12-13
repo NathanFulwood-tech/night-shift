@@ -12,6 +12,6 @@ node work/test-heist-mode.cjs
 node work/test-audio-xmas.cjs
 ```
 
-Mission rules are in `work/heist-mode.js`, rendering in `work/scene-heist.js`, and controls in `work/main-heist.js`. Work on a branch and open a pull request for review. Rebuild the playable HTML for game changes.
+Mission rules are in `work/heist-mode.js`, rendering in `work/scene-heist.js`, controls in `work/main-heist.js`, and in-world threat and objective markers in `work/assist-heist.js`. Work on a branch and open a pull request for review. Rebuild the playable HTML for game changes.
 
 Baked character meshes ship with the game. Original reference photos stay local.

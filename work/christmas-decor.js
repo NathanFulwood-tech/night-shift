@@ -398,7 +398,7 @@
         round(x,189,.286,.042,.58,palette.walnut);
         round(x,189,.04,.12,.044,palette.walnut);
       }
-      tree(px+225,py+181,base,1.52,.42,3);
+      tree(px+225,py+181,base,1.52,.42,3,false);
     }
 
     function furnishMainHall(room, base) {
@@ -526,7 +526,7 @@
       picture(px+85,py+124,base+1.55,41,.53,Math.PI);
       wreath(px+214,py+8,base+1.86,.257);
       garland(px+133,py+8,px+242,py+8,base+2.09,.28,26);
-      tree(px+206,py+24,base,.92,.23,0);
+      tree(px+206,py+24,base,.92,.23,0,false);
     }
 
     function furnishBasement(room, base) {

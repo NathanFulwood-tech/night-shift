@@ -20,18 +20,18 @@ The mission card names your next target and updates when a parcel changes hands.
 | --- | --- |
 | Arrow keys | Move |
 | C | Carry / drop, bank gifts, or operate the backup switch |
-| V | Set / disarm a nearby trap |
+| V | Arm / disarm a nearby gadget (it fires when a robber comes close) |
 | A / S | Punch / kick |
 | Q / R | Turn camera |
 | L or eye button | Mouse look |
 | X | Timed counter |
 | Space, then A | Punch during a dodge |
 | E | Throw a carried object |
-| H | Trigger a nearby gadget |
+| H | Fire the nearest gadget now |
 | Map button | Toggle tactical map |
 | Esc / F | Pause / fullscreen |
 
-If you hear a handoff bell, follow the new **LOOT** marker. Use confetti, magic snow, or a wind-up reindeer to buy time while carrying a gift.
+Badges over robbers show what they are doing, even through walls: a countdown before they go for a gift, **ESCAPING** or **LEAVING IN** with the gift and exit, attack warnings with the key to answer them, and **SNATCH IT!** when a carrier is stunned. Floor chevrons and a light beacon lead to your current objective, and edge arrows point to anything urgent off screen. If you hear a handoff bell, the new carrier pauses for a moment before running. Use the confetti popper, magic snow globe or wind-up reindeer to buy time while carrying a gift.
 
 ## The Stratentran Gang
 
